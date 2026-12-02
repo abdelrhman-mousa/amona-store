@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شغل إيدي – هاند ميد</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff7f3; --surface:#ffffff; --ink:#3b2626; --muted:#86706b;
+  --rose:#f6b5c0; --rose-soft:#ffe6e4; --plum:#c44569; --sage:#35b99a; --line:#f6dcd5; --gold:#f4a259;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1f1514; --surface:#2c1d1b; --ink:#fff0ec; --muted:#cfaaa3;
+    --rose:#e58b9c; --rose-soft:#3d2523; --plum:#ffb3c4; --sage:#35b99a; --line:#4a302d;
+    color-scheme:dark;
+  }
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;line-height:1.7}
+h1,h2,h3{font-family:'Amiri','Tajawal',serif;font-weight:700;margin:0;line-height:1.3}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:44px 0 36px;background:linear-gradient(180deg,var(--surface),var(--bg))}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none;animation:drift 9s ease-in-out infinite alternate}
+.hero::before{width:260px;height:260px;background:#ffc9b9;top:-70px;inset-inline-end:-50px}
+.hero::after{width:220px;height:220px;background:#bfead9;bottom:-60px;inset-inline-start:-40px;animation-delay:-4s}
+.hero-in{position:relative;z-index:1}
+@keyframes drift{to{transform:translate(30px,24px) scale(1.15)}}
+.hero-in{display:grid;gap:32px;align-items:center}
+.eyebrow{color:var(--gold);letter-spacing:.12em;font-weight:700;margin:0 0 6px}
+.hero h1{font-family:'Playfair Display','Amiri',serif;font-weight:600;font-size:clamp(40px,11vw,72px);letter-spacing:.01em;direction:ltr;text-align:start;background:linear-gradient(90deg,#e0486f,#ff9f45,#ffc83d,#35b99a,#e0486f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-300% 0}}
+.hero p.tag{max-width:26em;margin:12px 0 24px;color:var(--muted);font-size:19px}
+.collage{position:relative;height:300px;max-width:420px;width:100%;margin:0 auto}
+.collage img{position:absolute;width:52%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:5px solid var(--surface);box-shadow:0 10px 28px rgba(160,60,70,.22)}
+.collage img:nth-child(1){top:0;inset-inline-start:0;transform:rotate(-6deg)}
+.collage img:nth-child(2){top:34px;inset-inline-end:0;transform:rotate(5deg);z-index:2}
+.collage img:nth-child(3){bottom:-6px;inset-inline-start:24%;transform:rotate(-1deg);z-index:3;width:46%}
+@media(min-width:760px){.hero-in{grid-template-columns:1.1fr 1fr}.collage{height:380px}}
+.btn{display:inline-block;background:var(--plum);color:var(--bg);padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{opacity:.9}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.btn.wa{background:#1f8f55;color:#fff}
+
+/* gallery */
+section{padding:36px 0}
+h2{font-size:30px;color:var(--plum);margin-bottom:8px}
+h2::after{content:"";display:block;width:64px;height:4px;background:linear-gradient(90deg,#e0486f,#ff9f45,#35b99a);border-radius:2px;margin-top:6px}
+.hint{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.item{position:relative;border:3px solid transparent;border-radius:18px;overflow:hidden;background:var(--surface)}
+.item .open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.item .pic{aspect-ratio:4/5;display:grid;place-items:center}
+.item .num{position:absolute;bottom:8px;inset-inline-start:8px;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;display:grid;place-items:center;font-size:14px;border:1px solid var(--line);pointer-events:none}
+.tick{position:absolute;top:4px;inset-inline-end:4px;width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.tick span{width:28px;height:28px;border-radius:50%;background:var(--surface);border:2px solid var(--rose);color:transparent;display:grid;place-items:center;font-weight:700;font-size:15px}
+.item.sel{border-color:var(--plum)}
+.item.sel .tick span{background:var(--plum);border-color:var(--plum);color:var(--bg)}
+.open:focus-visible,.tick:focus-visible,.lb button:focus-visible{outline:3px solid var(--sage);outline-offset:-3px}
+
+
+/* splash */
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;gap:10px;text-align:center;background:linear-gradient(160deg,#ffffff,#ffe4dc 55%,#fff0c7);overflow:hidden;animation:spOut .7s ease 3.2s forwards}
+.splash.out{animation:spOut .5s ease forwards}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+.sp-name{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(44px,14vw,96px);direction:ltr;line-height:1.1;position:relative;z-index:2}
+.sp-name span{display:inline-block;animation:pop .8s cubic-bezier(.3,1.6,.5,1) both,wave 2s ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + 1s)}
+.sp-sub{font-size:20px;color:#86706b;position:relative;z-index:2;opacity:0;animation:fadeUp .7s ease 1.3s forwards}
+@keyframes pop{0%{transform:translateY(60px) scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.dot{position:absolute;bottom:-40px;border-radius:50%;opacity:.8;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) rotate(180deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .sp-name span,.sp-sub,.dot,.hero h1,.hero::before,.hero::after{animation:none;opacity:1}
+  .splash{animation:spOut .3s ease 1s forwards}
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .splash{background:linear-gradient(160deg,#1f1514,#33201d 60%,#3a2a18)}:root:not([data-theme="light"]) .sp-sub{color:#cfaaa3}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:30;background:rgba(24,12,12,.95);display:flex;flex-direction:column;color:#fff}
+.lb[hidden]{display:none}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+.lb button{font:inherit;cursor:pointer}
+.lb-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px}
+.lb-sel{border:2px solid #fff;background:none;color:#fff;border-radius:999px;padding:9px 18px;font-weight:700}
+.lb-sel.on{background:#fff;color:#c44569}
+.lb-stage{flex:1;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom;padding:0 0 calc(70px + env(safe-area-inset-bottom,0px))}
+.lb-stage img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+.lb-stage.zoomed img{max-width:none;max-height:none;width:240%;cursor:zoom-out}
+.lb-nav{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:56px;height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px}
+.lb-nav.prev{inset-inline-start:calc(50% + 12px)}
+.lb-nav.next{inset-inline-end:calc(50% + 12px)}
+.lb-count{font-size:15px;opacity:.85}
+
+/* cart bar */
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:20;background:var(--plum);color:var(--bg);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;gap:12px}
+.bar.show{display:flex}
+.bar .go{background:#1f8f55;color:#fff;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer}
+.bar .clr{background:none;border:0;color:var(--bg);font:inherit;text-decoration:underline;cursor:pointer}
+body.has-bar footer{padding-bottom:110px}
+
+/* about + contact */
+.about{background:var(--surface);border-block:1px solid var(--line)}
+.about p{max-width:38em;color:var(--muted);font-size:18px;margin:0}
+.contact{text-align:center}
+.contact p{color:var(--muted);margin:0 0 18px}
+footer{text-align:center;padding:24px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="splash" id="splash" aria-hidden="true"><div class="sp-name" id="spName"></div><div class="sp-sub">صناعة يدوية بحب</div></div>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">صناعة يدوية</p>
+      <h1 id="shopName"></h1>
+      <p class="tag" id="tagline"></p>
+      <a class="btn" href="#work">شوفي الشغل</a>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <img src="img/7.jpg" alt=""><img src="img/11.jpg" alt=""><img src="img/14.jpg" alt="">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="work">
+    <div class="wrap">
+      <h2>أعمالي</h2>
+      <p class="hint">دوسي على الصور اللي عجبتك، وبعدين ابعتيها لينا على واتساب نسألك عليها.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap">
+      <h2>عني</h2>
+      <p id="about"></p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>اطلبي دلوقتي</h2>
+      <p>كلمينا على واتساب وقولينا عاوزة إيه، ونعملهولك بالمقاس واللون اللي تحبيه.</p>
+      <a class="btn wa" id="waMain" target="_blank" rel="noopener">كلمينا على واتساب</a>
+    </div>
+  </section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة" hidden>
+  <div class="lb-top">
+    <button class="lb-x" id="lbX" aria-label="إغلاق">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-sel" id="lbSel"></button>
+  </div>
+  <div class="lb-stage" id="stage"><img id="lbImg" alt=""></div>
+  <button class="lb-nav next" id="lbNext" aria-label="الصورة التالية">‹</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="الصورة السابقة">›</button>
+</div>
+<div class="bar" id="bar"><span id="count"></span><span><button class="clr" id="clr">مسح</button> <button class="go" id="go">اسألي عن المختار</button></span></div>
+<footer>© <span id="yr"></span> <span id="foot"></span></footer>
+
+<script>
+/* ===== عدّل هنا بس ===== */
+const SHOP = {
+  name: "Amona Store",
+  tagline: "هدايا وتجهيزات مصنوعة بالإيد لأحلى لحظاتك.",
+  about: "في Amona Store بنعمل بالإيد تجهيزات الفرح والخطوبة وكتب الكتاب: صواني المراية، ومناديل وإطارات مطرزة، وبوكيهات الورد. وكمان طاقيات التخرج وتوزيعات السبوع والهدايا. كل قطعة بتتعمل على ذوقك وبالاسم والتاريخ اللي تحبيه. ابعتي لنا فكرتك على واتساب وإحنا نظبطها.",
+  whatsapp: "201001860548" /* رقمك بكود الدولة من غير + */
+};
+/* عدد الصور اللي في فولدر img. الصور أسماؤها 1.jpg و 2.jpg و 3.jpg وهكذا.
+   لما تضيفي صورة جديدة: سمّيها بالرقم اللي بعد آخر صورة (مثلا 57.jpg)، وغيّري الرقم ده بس. */
+const PHOTO_COUNT = 56;
+const WORKS = Array.from({ length: PHOTO_COUNT }, (_, i) => ({ image: `img/${i + 1}.jpg` }));
+/* ======================== */
+
+const $ = id => document.getElementById(id);
+
+/* شاشة الافتتاح */
+(function(){
+  const sp = $("splash"), name = $("spName");
+  const cols = ["#e0486f","#ff9f45","#ffc83d","#35b99a","#ff6b6b","#f08cae"];
+  [..."Amona Store"].forEach((ch, i) => {
+    const el = document.createElement("span");
+    el.textContent = ch === " " ? "\u00A0" : ch;
+    el.style.color = cols[i % cols.length];
+    el.style.setProperty("--d", (0.15 + i * 0.1) + "s");
+    name.appendChild(el);
+  });
+  for(let i = 0; i < 16; i++){
+    const d = document.createElement("i"); d.className = "dot";
+    const size = 10 + Math.random() * 22;
+    d.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${cols[i % cols.length]};animation-duration:${3 + Math.random()*3}s;animation-delay:${Math.random()*1.5}s`;
+    sp.appendChild(d);
+  }
+  document.body.style.overflow = "hidden";
+  let done = false;
+  function finish(){
+    if(done) return; done = true;
+    sp.classList.add("out");
+    setTimeout(() => { sp.remove(); document.body.style.overflow = ""; }, 550);
+  }
+  sp.addEventListener("click", finish);
+  setTimeout(finish, 3300);
+})();
+
+const wa = msg => `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+document.title = SHOP.name;
+$("shopName").textContent = SHOP.name;
+$("tagline").textContent = SHOP.tagline;
+$("about").textContent = SHOP.about;
+$("foot").textContent = SHOP.name;
+$("yr").textContent = new Date().getFullYear();
+$("waMain").href = wa("أهلا، حابة أسأل عن شغلك");
+
+const picked = new Set();
+
+function updateBar(){
+  const n = picked.size;
+  $("bar").classList.toggle("show", n > 0);
+  document.body.classList.toggle("has-bar", n > 0);
+  $("count").textContent = n === 1 ? "اخترتي قطعة واحدة" : `اخترتي ${n} قطع`;
+}
+
+const items = [];
+function setSel(num, on){
+  on ? picked.add(num) : picked.delete(num);
+  const it = items[num-1];
+  it.el.classList.toggle("sel", on);
+  it.tick.setAttribute("aria-pressed", on);
+  updateBar();
+  if(cur === num) lbRefresh();
+}
+
+WORKS.forEach((w, i) => {
+  const num = i + 1;
+  const el = document.createElement("div"); el.className = "item";
+  const open = document.createElement("button");
+  open.className = "open"; open.type = "button"; open.setAttribute("aria-label", `تكبير صورة رقم ${num}`);
+  const pic = document.createElement("div"); pic.className = "pic";
+  if(w.image){ pic.style.background = `url("${w.image}") center/cover`; } else { pic.style.background = "#f7e6e8"; }
+  open.appendChild(pic);
+  open.onclick = () => lbOpen(num);
+  const n = document.createElement("span"); n.className = "num"; n.textContent = num;
+  const tick = document.createElement("button");
+  tick.className = "tick"; tick.type = "button";
+  tick.setAttribute("aria-label", `اختيار صورة رقم ${num}`); tick.setAttribute("aria-pressed", "false");
+  const mark = document.createElement("span"); mark.textContent = "✓"; mark.setAttribute("aria-hidden","true");
+  tick.appendChild(mark);
+  tick.onclick = () => setSel(num, !picked.has(num));
+  el.append(open, n, tick);
+  items.push({el, tick});
+  $("grid").appendChild(el);
+});
+
+/* عرض الصورة بالحجم الكبير */
+let cur = 0;
+function lbRefresh(){
+  const on = picked.has(cur);
+  $("lbSel").textContent = on ? "✓ مختارة" : "اختاري الصورة";
+  $("lbSel").classList.toggle("on", on);
+  $("lbCount").textContent = `${cur} / ${WORKS.length}`;
+}
+function lbShow(num){
+  cur = (num - 1 + WORKS.length) % WORKS.length + 1;
+  $("stage").classList.remove("zoomed");
+  $("stage").scrollTo(0,0);
+  $("lbImg").src = WORKS[cur-1].image;
+  $("lbImg").alt = `صورة رقم ${cur}`;
+  lbRefresh();
+}
+function lbOpen(num){
+  lbShow(num);
+  $("lb").hidden = false;
+  document.body.style.overflow = "hidden";
+  $("lbX").focus();
+}
+function lbClose(){
+  $("lb").hidden = true;
+  document.body.style.overflow = "";
+  if(cur && items[cur-1]) items[cur-1].el.querySelector(".open").focus();
+}
+$("lbX").onclick = lbClose;
+$("lbNext").onclick = () => lbShow(cur + 1);
+$("lbPrev").onclick = () => lbShow(cur - 1);
+$("lbSel").onclick = () => setSel(cur, !picked.has(cur));
+$("lbImg").onclick = () => $("stage").classList.toggle("zoomed");
+document.addEventListener("keydown", e => {
+  if($("lb").hidden) return;
+  if(e.key === "Escape") lbClose();
+  if(e.key === "ArrowLeft") lbShow(cur + 1);
+  if(e.key === "ArrowRight") lbShow(cur - 1);
+});
+
+$("clr").onclick = () => {
+  [...picked].forEach(n => setSel(n, false));
+};
+$("go").onclick = () => {
+  const nums = [...picked].sort((a,b) => a-b).map(n => `رقم ${n}`).join("، ");
+  window.open(wa(`أهلا، أنا مهتمة بالقطع دي من الصور: ${nums}. ممكن أعرف التفاصيل والأسعار؟`), "_blank", "noopener");
+};
+</script>
+</body>
+</html>
